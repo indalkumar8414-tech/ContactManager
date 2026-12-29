@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  </head>
+  <body>
+    
+    <div class="container-fluid">
+    <div class="row bg-primary p-3">
+    <div class="col-sm-10">
+    <h4 class="ps-3 text-white fw-bold">Contact Manager</h4>
+    </div>
+    <div class="col-sm-2 text-center">
+     <a href="/" class="btn btn-warning"> Home</a>
+    </div>
+    </div>
+    
+    <div class="row">
+         <div class="col-sm-7 mx-auto">
+             <div class="card shadow mt-5">
+                  <div class="card-header bg-warning">
+                      <h4 class="text-center pt-2">Add Contact Details</h4>
+                  </div>
+                  <div class="card-body">
+                     <form action="/AddContact" method="post" enctype="multipart/form-data" th:object="${dto}">
+                          <div class="row">
+                            <div class="col-sm-6 mt-3">
+                                 <label>Enter Name</label>
+                                 <input type="text" th:field="${dto.name}"class="form-control" placeholder="Ex:Indal "/>
+                            </div>
+                            
+                            
+                            <div class="col-sm-6 mt-3">
+                              <label>Enter Contact</label>
+                              <input th:field="${dto.contactNo}" type="text" class="form-control" required placeholder="Ex: 7081601442" pattern="[6-9]\d{9}"/>
+                              </div>
+                              
+                            <div class="col-sm-6 mt-3">
+                              <label>Enter Email</label>
+                              <input th:field="${dto.email}" type="email" class="form-control" required placeholder="Ex: example@gmail.com"/>
+                              </div>
+                             <div class="col-sm-6 mt-3">
+                              <label>Upload Profile pic</label>
+                              <input th:field="${dto.profilePic}" type="file" class="form-control" required accept=".png, ,.jpg, .webp, .bmp"/>
+                             </div>
+                             
+                             <div class="col-sm-12 mt-3">
+                                <label>Enter Address</label>
+                                <textarea th:field="${dto.address}" rows="2" cols="" class="form-control" required placeholder="Enter address here..."></textarea>
+                             </div>
+                             <div class="col-sm-12 mt-4 text-center">
+                               <button class="btn btn-warning" type="submit">Add Contact</button>
+                             </div>
+                          </div>
+                     </form>
+                  </div>
+             </div>
+          </div>
+    </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+     <script>
+           var msg =   "[[${msg}]]" ;
+           if(msg!="") {
+        	   alert(msg);
+           }
+           
+    </script>
+  </body>
+</html>
